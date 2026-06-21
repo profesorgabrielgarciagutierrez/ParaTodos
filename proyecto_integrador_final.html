@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto Integrador Final del Módulo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul-oscuro:#003366;
+    --celeste:#87CEEB;
+    --azul-claro-fondo:#eaf5fb;
+    --verde:#1e7e34;
+    --verde-fondo:#e6f4ea;
+    --amarillo:#8a6d00;
+    --amarillo-fondo:#fff6da;
+    --rojo:#a3262b;
+    --rojo-fondo:#fbe9e9;
+    --gris-texto:#2b2b2b;
+    --gris-borde:#d4dbe2;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    font-family:'Source Sans 3', Arial, sans-serif;
+    color:var(--gris-texto);
+    background:#f4f7f9;
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4{font-family:'Lora', serif; color:var(--azul-oscuro); margin-top:0;}
+
+  /* ===== HEADER ===== */
+  .header{
+    background:var(--azul-oscuro);
+    color:#fff;
+    padding:18px 20px;
+    text-align:center;
+  }
+  .header .institucion{font-size:13px; letter-spacing:0.5px; opacity:0.92;}
+  .header .facultad{font-size:13px; opacity:0.85; margin-top:2px;}
+  .header h1{
+    color:#fff;
+    font-size:1.6rem;
+    margin-top:10px;
+    margin-bottom:0;
+  }
+
+  .banner-info{
+    background:#ffffff;
+    border-bottom:4px solid var(--celeste);
+    padding:16px 20px;
+    max-width:920px;
+    margin:0 auto;
+    font-size:0.97rem;
+  }
+  .banner-info strong{color:var(--azul-oscuro);}
+
+  /* ===== BARRA DE PROGRESO ===== */
+  .barra-progreso-container{
+    max-width:920px;
+    margin:14px auto 0 auto;
+    padding:0 20px;
+  }
+  .barra-progreso-fondo{
+    background:#dfe7ed;
+    border-radius:8px;
+    height:10px;
+    overflow:hidden;
+  }
+  .barra-progreso-relleno{
+    background:linear-gradient(90deg, var(--celeste), var(--azul-oscuro));
+    height:100%;
+    width:16.6%;
+    transition:width 0.35s ease;
+  }
+  .indicador-paso-texto{
+    text-align:right;
+    font-size:0.82rem;
+    color:#56636e;
+    margin-top:4px;
+  }
+
+  /* ===== NAV DE PASOS (pestañas) ===== */
+  .nav-pasos{
+    max-width:920px;
+    margin:12px auto 0 auto;
+    display:flex;
+    gap:2px;
+    background:var(--celeste);
+    overflow-x:auto;
+    border-radius:8px 8px 0 0;
+    -webkit-overflow-scrolling:touch;
+  }
+  .paso-tab{
+    flex:0 0 auto;
+    padding:11px 14px;
+    font-size:0.85rem;
+    font-weight:600;
+    color:#0b2c44;
+    background:var(--celeste);
+    border:none;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background 0.2s, color 0.2s;
+  }
+  .paso-tab.activo{
+    background:#ffffff;
+    color:var(--azul-oscuro);
+    font-weight:700;
+  }
+  .paso-tab:hover:not(.activo){background:#79bfdc;}
+
+  /* ===== CONTENEDOR PRINCIPAL ===== */
+  .contenedor-principal{
+    max-width:920px;
+    margin:0 auto 50px auto;
+    background:#ffffff;
+    padding:26px 28px 30px 28px;
+    border-radius:0 0 10px 10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .paso-contenido{display:none;}
+  .paso-contenido.activo{display:block; animation:aparecer 0.3s ease;}
+  @keyframes aparecer{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ===== CAJAS ===== */
+  .caja-concepto{
+    border-left:4px solid var(--azul-oscuro);
+    background:#f5f9fc;
+    padding:14px 16px;
+    margin:16px 0;
+    border-radius:4px;
+  }
+  .caja-concepto strong{color:var(--azul-oscuro);}
+
+  .caja-ejemplo{
+    background:var(--azul-claro-fondo);
+    padding:14px 16px;
+    margin:16px 0;
+    border-radius:6px;
+    border:1px solid #cfe6f3;
+  }
+
+  .caja-conclusion{
+    background:#fffaf0;
+    border:1px solid #f0e0b0;
+    border-left:5px solid #d4a017;
+    padding:14px 16px;
+    margin:18px 0;
+    border-radius:4px;
+  }
+
+  .caja-advertencia{
+    background:var(--amarillo-fondo);
+    border:1px solid #f0d98c;
+    border-left:5px solid var(--amarillo);
+    padding:14px 16px;
+    margin:16px 0;
+    border-radius:4px;
+    font-size:0.95rem;
+  }
+
+  /* ===== TABLAS ===== */
+  table.tabla-estandar{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    font-size:0.93rem;
+  }
+  table.tabla-estandar th{
+    background:var(--azul-oscuro);
+    color:#fff;
+    padding:8px 10px;
+    text-align:left;
+  }
+  table.tabla-estandar td{
+    padding:8px 10px;
+    border-bottom:1px solid var(--gris-borde);
+    vertical-align:top;
+  }
+  table.tabla-estandar tr:nth-child(even) td{background:#f8fafb;}
+
+  /* ===== FORMULARIOS / TEXTAREAS ===== */
+  label{font-weight:600; color:var(--azul-oscuro); display:block; margin-top:14px; margin-bottom:5px;}
+  textarea, input[type="text"], input[type="date"]{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--gris-borde);
+    border-radius:6px;
+    font-family:'Source Sans 3', Arial, sans-serif;
+    font-size:0.97rem;
+    resize:vertical;
+  }
+  textarea:focus, input:focus{outline:2px solid var(--celeste); border-color:var(--azul-oscuro);}
+
+  .fila-doble{display:flex; gap:16px; flex-wrap:wrap;}
+  .fila-doble > div{flex:1; min-width:220px;}
+
+  .contador-palabras{
+    display:inline-block;
+    margin-top:6px;
+    font-size:0.85rem;
+    font-weight:600;
+    padding:2px 9px;
+    border-radius:10px;
+  }
+  .contador-bajo{background:var(--rojo-fondo); color:var(--rojo);}
+  .contador-ok{background:var(--verde-fondo); color:var(--verde);}
+
+  .resumen-extension{
+    background:#f5f9fc;
+    border:1px solid #d6e6f0;
+    border-radius:8px;
+    padding:14px 16px;
+    margin-top:20px;
+    text-align:center;
+  }
+  .resumen-extension .numero-total{font-size:1.8rem; font-weight:700; color:var(--azul-oscuro); font-family:'Lora',serif;}
+  .estado-malo{color:var(--rojo); font-weight:600;}
+  .estado-medio{color:var(--amarillo); font-weight:600;}
+  .estado-bueno{color:var(--verde); font-weight:600;}
+
+  /* ===== CHECKLIST ===== */
+  .lista-cotejo{list-style:none; padding:0; margin:14px 0;}
+  .check-item-contenedor{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--gris-borde);
+    border-radius:6px;
+    margin-bottom:8px;
+    background:#fbfcfd;
+  }
+  .check-item-contenedor input{margin-top:3px; width:18px; height:18px; flex-shrink:0;}
+  #contadorChecklist{
+    font-weight:700;
+    color:var(--azul-oscuro);
+    margin-top:10px;
+    display:block;
+  }
+
+  /* ===== BOTONES ===== */
+  .nav-botones{
+    display:flex;
+    justify-content:space-between;
+    margin-top:26px;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    border:none;
+    padding:12px 22px;
+    border-radius:6px;
+    font-size:0.95rem;
+    font-weight:700;
+    cursor:pointer;
+    font-family:'Source Sans 3', Arial, sans-serif;
+    transition:opacity 0.2s, transform 0.1s;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primario{background:var(--azul-oscuro); color:#fff;}
+  .btn-primario:hover{opacity:0.9;}
+  .btn-secundario{background:#e3e9ed; color:var(--azul-oscuro);}
+  .btn-secundario:hover{opacity:0.85;}
+  .btn-descarga{background:var(--verde); color:#fff;}
+  .btn-descarga:hover{opacity:0.9;}
+  .btn-pdf{background:#b3471f; color:#fff;}
+  .btn-pdf:hover{opacity:0.9;}
+  .grupo-botones-descarga{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;}
+
+  .panel-notas{
+    display:none;
+    background:#f5f9fc;
+    border:1px dashed #9cc3da;
+    border-radius:6px;
+    padding:12px 14px;
+    margin:10px 0 18px 0;
+    font-size:0.92rem;
+  }
+  .panel-notas p{margin:6px 0;}
+
+  .vista-previa-contenedor{
+    display:none;
+    background:#fafafa;
+    border:1px solid var(--gris-borde);
+    border-radius:8px;
+    padding:18px;
+    margin-top:16px;
+  }
+
+  .mensaje-confirmacion{
+    display:none;
+    background:var(--verde-fondo);
+    border:1px solid #b6dfc1;
+    border-left:5px solid var(--verde);
+    padding:14px 16px;
+    border-radius:6px;
+    margin-top:18px;
+    font-weight:600;
+    color:#155724;
+  }
+
+  .footer-nota{
+    text-align:center;
+    font-size:0.8rem;
+    color:#7a8893;
+    padding:18px 10px 30px 10px;
+  }
+
+  /* ===== ÁREA IMPRIMIBLE (oculta en pantalla) ===== */
+  #areaImprimible{display:block;}
+
+  @media print{
+    body *{visibility:hidden;}
+    #areaImprimible, #areaImprimible *{visibility:visible;}
+    #areaImprimible{
+      position:absolute;
+      left:0; top:0;
+      width:100%;
+      padding:1.2cm;
+    }
+  }
+
+  @media (max-width:600px){
+    .header h1{font-size:1.25rem;}
+    .contenedor-principal{padding:18px 16px;}
+    .paso-tab{padding:10px 11px; font-size:0.78rem;}
+    .nav-botones{flex-direction:column;}
+    .btn{width:100%;}
+    .grupo-botones-descarga{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER INSTITUCIONAL ===================== -->
+<div class="header">
+  <div class="institucion">UNIVERSIDAD DE GUAYAQUIL</div>
+  <div class="facultad">Facultad de Ciencias Administrativas · Carrera de Contabilidad y Auditoría</div>
+  <h1>🎓 Proyecto Integrador Final del Módulo</h1>
+</div>
+
+<div class="banner-info">
+  <strong>¿Qué es este widget?</strong> Esta es una <strong>actividad guiada y autoexplicativa</strong> para que elabores tu <strong>Proyecto Integrador Final</strong>: un ensayo breve y reflexivo en el que expresarás qué te pareció el módulo y cómo has aplicado (o aplicarías) sus contenidos y metodología en tu vida personal, académica o profesional. Este widget no pertenece a una asignatura en particular: puedes usarlo para el cierre de cualquier módulo. Te acompañará paso a paso —desde organizar tus ideas hasta redactar tu ensayo— y al finalizar podrás <strong>descargarlo (en Word o PDF) para subirlo como evidencia en la actividad correspondiente de tu aula virtual (Moodle)</strong>.
+</div>
+
+<!-- ===================== BARRA DE PROGRESO ===================== -->
+<div class="barra-progreso-container">
+  <div class="barra-progreso-fondo">
+    <div class="barra-progreso-relleno" id="barraProgreso"></div>
+  </div>
+  <div class="indicador-paso-texto" id="indicadorPaso">Paso 1 de 6</div>
+</div>
+
+<!-- ===================== NAV DE PASOS ===================== -->
+<div class="nav-pasos">
+  <button class="paso-tab activo" id="tab1" onclick="irAPaso(1)">1. Bienvenida</button>
+  <button class="paso-tab" id="tab2" onclick="irAPaso(2)">2. Lluvia de ideas</button>
+  <button class="paso-tab" id="tab3" onclick="irAPaso(3)">3. Estructura del ensayo</button>
+  <button class="paso-tab" id="tab4" onclick="irAPaso(4)">4. Redacción</button>
+  <button class="paso-tab" id="tab5" onclick="irAPaso(5)">5. Autoevaluación</button>
+  <button class="paso-tab" id="tab6" onclick="irAPaso(6)">6. Datos y descarga</button>
+</div>
+
+<!-- ===================== CONTENEDOR PRINCIPAL ===================== -->
+<div class="contenedor-principal">
+
+  <!-- ========== PASO 1 ========== -->
+  <div class="paso-contenido activo" id="paso1">
+    <h2>📋 Bienvenida a tu Proyecto Integrador</h2>
+    <p>Has llegado al cierre del módulo. El <strong>Proyecto Integrador Final</strong> es la actividad que te permite mirar hacia atrás —todo lo que estudiaste, las herramientas que usaste, las dinámicas en las que participaste— y responder a una pregunta sencilla pero profunda: <em>¿qué significó esto para mí y en qué cambió mi forma de pensar o de actuar?</em></p>
+
+    <div class="caja-concepto">
+      <strong>¿Qué es un ensayo reflexivo de cierre?</strong><br>
+      Es un texto breve, escrito en primera persona, donde el estudiante conecta los contenidos y metodologías de un módulo con su propia experiencia de vida. A diferencia de un resumen académico, no busca repetir la teoría, sino mostrar <strong>pensamiento crítico y apropiación personal</strong> del aprendizaje.
+    </div>
+
+    <p>No tiene que ser extenso ni perfecto: lo que se valora aquí es la sinceridad y la profundidad de tu reflexión, no la cantidad de páginas. Recomendamos entre <strong>500 y 900 palabras en total</strong> (aproximadamente 1.5 a 2 páginas), distribuidas en tres partes claras: introducción, desarrollo y conclusión.</p>
+
+    <h3>🧭 Cómo te guiará este widget</h3>
+    <table class="tabla-estandar">
+      <tr><th>Paso</th><th>Qué harás</th></tr>
+      <tr><td>2. Lluvia de ideas</td><td>Responderás preguntas reflexivas para organizar tus pensamientos antes de escribir.</td></tr>
+      <tr><td>3. Estructura</td><td>Conocerás cómo construir cada parte de tu ensayo, con ejemplos y conectores.</td></tr>
+      <tr><td>4. Redacción</td><td>Escribirás tu ensayo en un editor con contador de palabras en tiempo real.</td></tr>
+      <tr><td>5. Autoevaluación</td><td>Revisarás tu propio texto con una lista de cotejo antes de entregarlo.</td></tr>
+      <tr><td>6. Datos y descarga</td><td>Completarás tus datos y descargarás tu documento final (Word o PDF).</td></tr>
+    </table>
+
+    <h3>✅ Criterios generales de un buen ensayo de cierre</h3>
+    <table class="tabla-estandar">
+      <tr><th>Criterio</th><th>Qué se observa</th></tr>
+      <tr><td>Estructura</td><td>Introducción, desarrollo y conclusión claramente diferenciados.</td></tr>
+      <tr><td>Reflexión personal</td><td>No es un resumen del contenido; muestra pensamiento propio.</td></tr>
+      <tr><td>Aplicación real</td><td>Incluye al menos un ejemplo concreto de aplicación en tu vida.</td></tr>
+      <tr><td>Coherencia</td><td>Las ideas están conectadas de forma lógica y fluida.</td></tr>
+      <tr><td>Redacción</td><td>Ortografía cuidada y lenguaje claro.</td></tr>
+      <tr><td>Extensión</td><td>Breve pero completo (500–900 palabras aprox.).</td></tr>
+    </table>
+    <p style="font-size:0.85rem; color:#677581;">*Esta tabla es una guía general de buenas prácticas. Consulta siempre la rúbrica oficial que te entregue tu docente para conocer los criterios exactos de calificación.</p>
+
+    <div class="caja-advertencia">
+      ⏱️ <strong>Recomendación importante:</strong> este widget no guarda tu progreso automáticamente entre sesiones (no usa almacenamiento del navegador). Te sugerimos completar la actividad en una sola sesión (30–45 minutos aproximadamente) <strong>sin recargar la página</strong>. Si prefieres, también puedes redactar tu ensayo primero en cualquier procesador de texto y luego pegarlo en el Paso 4.
+    </div>
+
+    <div class="nav-botones">
+      <span></span>
+      <button class="btn btn-primario" onclick="siguientePaso()">Comenzar →</button>
+    </div>
+  </div>
+
+  <!-- ========== PASO 2 ========== -->
+  <div class="paso-contenido" id="paso2">
+    <h2>💭 Lluvia de ideas guiada</h2>
+    <p>Antes de escribir tu ensayo, tómate unos minutos para pensar. Responde estas preguntas con tus propias palabras: <strong>aquí no hay respuestas correctas ni incorrectas</strong>, son notas personales que usarás como base en el Paso 4. No necesitan ser oraciones perfectas, solo ideas honestas.</p>
+
+    <div class="caja-ejemplo">
+      💡 Estas preguntas buscan conectar lo aprendido con tu vida real: tu forma de pensar, tus hábitos, tus relaciones, tu trabajo o tus estudios. El aprendizaje significativo ocurre cuando logramos ver que el contenido de un módulo no es algo aislado, sino una herramienta para vivir y trabajar mejor.
+    </div>
+
+    <label for="idea1">1. ¿Qué tema, contenido o concepto del módulo te generó mayor impacto o reflexión? ¿Por qué?</label>
+    <textarea id="idea1" rows="3" placeholder="Escribe aquí tus ideas..."></textarea>
+
+    <label for="idea2">2. ¿Qué metodología, dinámica o herramienta de trabajo utilizada durante el módulo te resultó más útil para tu aprendizaje?</label>
+    <textarea id="idea2" rows="3" placeholder="Escribe aquí tus ideas..."></textarea>
+
+    <label for="idea3">3. ¿De qué manera has aplicado —o cómo aplicarías— lo aprendido en tu vida diaria, familiar, laboral o profesional?</label>
+    <textarea id="idea3" rows="3" placeholder="Escribe aquí tus ideas..."></textarea>
+
+    <label for="idea4">4. ¿Qué cambio identificas en tu forma de pensar, de actuar o de verte a ti mismo/a después de cursar este módulo?</label>
+    <textarea id="idea4" rows="3" placeholder="Escribe aquí tus ideas..."></textarea>
+
+    <label for="idea5">5. Si tuvieras que resumir en una sola frase lo que este módulo significó para ti, ¿cuál sería?</label>
+    <textarea id="idea5" rows="2" placeholder="Escribe aquí tu frase..."></textarea>
+
+    <div class="nav-botones">
+      <button class="btn btn-secundario" onclick="pasoAnterior()">← Anterior</button>
+      <button class="btn btn-primario" onclick="siguientePaso()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- ========== PASO 3 ========== -->
+  <div class="paso-contenido" id="paso3">
+    <h2>🧱 Estructura del ensayo</h2>
+    <p>Un ensayo reflexivo breve se organiza en tres partes. No es necesario usar subtítulos en el texto final (puede fluir como un ensayo continuo), pero internamente debes asegurarte de que cada parte cumpla su función.</p>
+
+    <div class="caja-concepto">
+      <strong>Introducción (≈15–20% del texto, 75–150 palabras aprox.)</strong><br>
+      Presenta brevemente el módulo y anticipa de qué tratará tu ensayo. Puedes mencionar qué esperabas antes de iniciar y qué encontrarás en las siguientes líneas. Debe enganchar al lector, no ser una lista de temas.
+    </div>
+
+    <div class="caja-concepto">
+      <strong>Desarrollo (≈60–65% del texto, 300–550 palabras aprox.)</strong><br>
+      Es el cuerpo principal. Aquí debes: (a) seleccionar los 1 o 2 contenidos o metodologías más significativos para ti —no resumir todo el módulo—, (b) explicar por qué te marcaron, y (c) incluir al menos un ejemplo concreto de cómo los aplicaste o aplicarías en tu vida diaria, familiar, laboral o profesional.
+    </div>
+
+    <div class="caja-concepto">
+      <strong>Conclusión (≈15–20% del texto, 75–150 palabras aprox.)</strong><br>
+      Cierra tu reflexión: sintetiza tu aprendizaje principal y proyecta cómo seguirás aplicándolo en el futuro. Evita simplemente repetir lo ya dicho; aporta una idea de cierre.
+    </div>
+
+    <h3>🔗 Conectores útiles para tu redacción</h3>
+    <table class="tabla-estandar">
+      <tr><th>Función</th><th>Ejemplos</th></tr>
+      <tr><td>Para introducir</td><td>"A lo largo de este módulo...", "Antes de iniciar, esperaba...", "Uno de los aspectos que más recuerdo es..."</td></tr>
+      <tr><td>Para añadir ideas</td><td>"Además...", "Asimismo...", "De igual manera..."</td></tr>
+      <tr><td>Para contrastar</td><td>"Sin embargo...", "A diferencia de lo que pensaba...", "Por otro lado..."</td></tr>
+      <tr><td>Para ejemplificar</td><td>"Un ejemplo claro de esto es...", "Esto lo viví cuando...", "Concretamente, en mi caso..."</td></tr>
+      <tr><td>Para concluir</td><td>"En definitiva...", "A modo de cierre...", "Lo que más me llevo de este proceso es..."</td></tr>
+    </table>
+
+    <div class="caja-ejemplo">
+      ✍️ <strong>Consejo de redacción:</strong> escribe en primera persona ("aprendí", "me di cuenta", "apliqué") y con un tono sincero. Un ensayo de cierre no se evalúa por usar palabras complicadas, sino por mostrar una reflexión genuina y bien organizada.
+    </div>
+
+    <div class="caja-conclusion">
+      💡 <strong>Idea clave:</strong> tu ensayo será mejor si en vez de intentar mencionar "todo" el módulo, te concentras en lo que realmente te transformó, aunque sea un solo concepto, y lo desarrollas con profundidad.
+    </div>
+
+    <div class="nav-botones">
+      <button class="btn btn-secundario" onclick="pasoAnterior()">← Anterior</button>
+      <button class="btn btn-primario" onclick="siguientePaso()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- ========== PASO 4 ========== -->
+  <div class="paso-contenido" id="paso4">
+    <h2>✍️ Redacción de tu ensayo</h2>
+    <p>Escribe cada parte de tu ensayo en su recuadro correspondiente. Verás un contador de palabras en tiempo real para guiarte sobre la extensión recomendada.</p>
+
+    <button class="btn btn-secundario" onclick="mostrarNotas()" type="button">📒 Ver mis notas del Paso 2 (referencia)</button>
+    <div class="panel-notas" id="panelNotas"></div>
+
+    <label for="textoIntro">Introducción</label>
+    <textarea id="textoIntro" rows="5" placeholder="Presenta brevemente el módulo y anticipa de qué tratará tu reflexión..." oninput="actualizarContador('textoIntro','contadorIntro',30)"></textarea>
+    <span class="contador-palabras contador-bajo" id="contadorIntro">0 palabras</span>
+
+    <label for="textoDesarrollo">Desarrollo</label>
+    <textarea id="textoDesarrollo" rows="9" placeholder="Explica los contenidos o metodologías que más te marcaron y cómo los aplicaste o aplicarías en tu vida..." oninput="actualizarContador('textoDesarrollo','contadorDesarrollo',120)"></textarea>
+    <span class="contador-palabras contador-bajo" id="contadorDesarrollo">0 palabras</span>
+
+    <label for="textoConclusion">Conclusión</label>
+    <textarea id="textoConclusion" rows="5" placeholder="Sintetiza tu aprendizaje principal y proyecta cómo seguirás aplicándolo..." oninput="actualizarContador('textoConclusion','contadorConclusion',30)"></textarea>
+    <span class="contador-palabras contador-bajo" id="contadorConclusion">0 palabras</span>
+
+    <div class="resumen-extension">
+      <div class="numero-total" id="totalPalabras">0</div>
+      <div>palabras en total</div>
+      <div id="estadoExtension" class="estado-malo" style="margin-top:6px;">Comienza a escribir...</div>
+    </div>
+
+    <div class="nav-botones">
+      <button class="btn btn-secundario" onclick="pasoAnterior()">← Anterior</button>
+      <button class="btn btn-primario" onclick="siguientePaso()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- ========== PASO 5 ========== -->
+  <div class="paso-contenido" id="paso5">
+    <h2>🔍 Lista de cotejo — Autoevaluación</h2>
+    <p>Antes de pasar a la descarga, revisa tu propio ensayo con esta lista. No es un examen ni bloquea tu avance: es una herramienta para que tú mismo/a identifiques si tu texto está listo.</p>
+
+    <ul class="lista-cotejo">
+      <li class="check-item-contenedor"><input type="checkbox" class="check-item" onchange="actualizarChecklist()"> Mi ensayo tiene introducción, desarrollo y conclusión claramente diferenciados.</li>
+      <li class="check-item-contenedor"><input type="checkbox" class="check-item" onchange="actualizarChecklist()"> Expreso una reflexión personal genuina, no solo un resumen de contenidos.</li>
+      <li class="check-item-contenedor"><input type="checkbox" class="check-item" onchange="actualizarChecklist()"> Incluyo al menos un ejemplo concreto de cómo apliqué o aplicaría lo aprendido en mi vida.</li>
+      <li class="check-item-contenedor"><input type="checkbox" class="check-item" onchange="actualizarChecklist()"> Mis ideas están conectadas con conectores adecuados (además, sin embargo, en definitiva, etc.).</li>
+      <li class="check-item-contenedor"><input type="checkbox" class="check-item" onchange="actualizarChecklist()"> Revisé la ortografía y la redacción de mi texto.</li>
+      <li class="check-item-contenedor"><input type="checkbox" class="check-item" onchange="actualizarChecklist()"> La extensión de mi ensayo está dentro del rango sugerido (aprox. 500–900 palabras).</li>
+      <li class="check-item-contenedor"><input type="checkbox" class="check-item" onchange="actualizarChecklist()"> Escribí en primera persona y con un tono sincero y reflexivo.</li>
+    </ul>
+    <span id="contadorChecklist">0 de 7 criterios autoevaluados como cumplidos.</span>
+
+    <div class="caja-conclusion" style="margin-top:18px;">
+      💡 Si marcaste pocos criterios, regresa al Paso 4 y ajusta tu texto. Recuerda que puedes navegar libremente entre pasos usando las pestañas de arriba.
+    </div>
+
+    <div class="nav-botones">
+      <button class="btn btn-secundario" onclick="pasoAnterior()">← Anterior</button>
+      <button class="btn btn-primario" onclick="siguientePaso()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- ========== PASO 6 ========== -->
+  <div class="paso-contenido" id="paso6">
+    <h2>📥 Datos finales y descarga</h2>
+    <p>Completa tus datos para generar el encabezado de tu documento. Estos datos solo se usan para construir tu archivo descargable; no se envían a ningún servidor.</p>
+
+    <div class="fila-doble">
+      <div>
+        <label for="nombreEstudiante">Nombre completo *</label>
+        <input type="text" id="nombreEstudiante" placeholder="Ej: María Fernanda López Cevallos">
+      </div>
+      <div>
+        <label for="cedulaEstudiante">Cédula / N.º de identificación (opcional)</label>
+        <input type="text" id="cedulaEstudiante" placeholder="Opcional">
+      </div>
+    </div>
+
+    <div class="fila-doble">
+      <div>
+        <label for="nombreAsignatura">Nombre de la asignatura o módulo</label>
+        <input type="text" id="nombreAsignatura" placeholder="Ej: Emprendimiento e Innovación">
+      </div>
+      <div>
+        <label for="paraleloEstudiante">Paralelo / Curso (opcional)</label>
+        <input type="text" id="paraleloEstudiante" placeholder="Opcional">
+      </div>
+    </div>
+
+    <div class="fila-doble">
+      <div>
+        <label for="nombreDocente">Nombre del/la docente (opcional)</label>
+        <input type="text" id="nombreDocente" placeholder="Opcional">
+      </div>
+      <div>
+        <label for="fechaEntrega">Fecha</label>
+        <input type="date" id="fechaEntrega">
+      </div>
+    </div>
+
+    <button class="btn btn-secundario" style="margin-top:18px;" onclick="alternarVistaPrevia()" type="button">👁️ Vista previa de mi documento</button>
+    <div class="vista-previa-contenedor" id="vistaPreviaContenedor">
+      <div id="vistaPreviaContenido"></div>
+    </div>
+
+    <div class="caja-advertencia" style="margin-top:20px;">
+      ⚠️ Antes de descargar, el sistema verificará que hayas completado tu nombre y que cada parte del ensayo tenga una extensión mínima razonable. Si falta algo, te lo indicará.
+    </div>
+
+    <div class="grupo-botones-descarga">
+      <button class="btn btn-descarga" onclick="descargarWord()" type="button">⬇️ Descargar documento (Word .doc)</button>
+      <button class="btn btn-pdf" onclick="generarPDF()" type="button">🖨️ Generar PDF (Imprimir)</button>
+    </div>
+    <p style="font-size:0.85rem; color:#677581; margin-top:8px;">El botón PDF abrirá el cuadro de impresión de tu navegador: selecciona como destino <strong>"Guardar como PDF"</strong> (o "Microsoft Print to PDF"). El documento Word (.doc) también puede abrirse en Word o Google Docs y volver a guardarse como PDF si lo prefieres.</p>
+
+    <div class="mensaje-confirmacion" id="mensajeDescarga">
+      ✅ ¡Tu documento se generó correctamente! Recuerda subirlo a la actividad <strong>"Proyecto Integrador"</strong> en tu aula virtual (Moodle) antes de la fecha límite establecida por tu docente.
+    </div>
+
+    <div class="nav-botones">
+      <button class="btn btn-secundario" onclick="pasoAnterior()">← Anterior</button>
+      <span></span>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-nota">
+  Universidad de Guayaquil · Facultad de Ciencias Administrativas · Carrera de Contabilidad y Auditoría<br>
+  Herramienta de apoyo para la elaboración del Proyecto Integrador Final del Módulo.
+</div>
+
+<!-- Área usada solo para generar el documento imprimible (PDF) -->
+<div id="areaImprimible"></div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  /* ---------- NAVEGACIÓN ENTRE PASOS ---------- */
+  let pasoActual = 1;
+  const totalPasos = 6;
+
+  function irAPaso(n){
+    document.querySelectorAll('.paso-contenido').forEach(el => el.classList.remove('activo'));
+    document.querySelectorAll('.paso-tab').forEach(el => el.classList.remove('activo'));
+    document.getElementById('paso' + n).classList.add('activo');
+    document.getElementById('tab' + n).classList.add('activo');
+    pasoActual = n;
+    document.getElementById('indicadorPaso').textContent = 'Paso ' + n + ' de ' + totalPasos;
+    document.getElementById('barraProgreso').style.width = (n / totalPasos * 100) + '%';
+    window.scrollTo({top: 0, behavior:'smooth'});
+  }
+  function siguientePaso(){ if(pasoActual < totalPasos) irAPaso(pasoActual + 1); }
+  function pasoAnterior(){ if(pasoActual > 1) irAPaso(pasoActual - 1); }
+
+  /* ---------- CONTADOR DE PALABRAS ---------- */
+  function contarPalabras(texto){
+    const limpio = texto.trim();
+    return limpio.length === 0 ? 0 : limpio.split(/\s+/).length;
+  }
+
+  function actualizarContador(idTextarea, idContador, minimo){
+    const texto = document.getElementById(idTextarea).value;
+    const palabras = contarPalabras(texto);
+    const span = document.getElementById(idContador);
+    span.textContent = palabras + ' palabras';
+    span.classList.remove('contador-bajo','contador-ok');
+    span.classList.add(palabras < minimo ? 'contador-bajo' : 'contador-ok');
+    actualizarTotalPalabras();
+  }
+
+  function actualizarTotalPalabras(){
+    const total = contarPalabras(document.getElementById('textoIntro').value) +
+                  contarPalabras(document.getElementById('textoDesarrollo').value) +
+                  contarPalabras(document.getElementById('textoConclusion').value);
+    document.getElementById('totalPalabras').textContent = total;
+    const estado = document.getElementById('estadoExtension');
+    estado.classList.remove('estado-malo','estado-medio','estado-bueno');
+    if(total < 300){
+      estado.textContent = 'Muy breve — sigue desarrollando tus ideas.';
+      estado.classList.add('estado-malo');
+    } else if(total < 500){
+      estado.textContent = 'Aceptable, pero podrías profundizar un poco más.';
+      estado.classList.add('estado-medio');
+    } else if(total <= 900){
+      estado.textContent = 'Extensión adecuada ✓';
+      estado.classList.add('estado-bueno');
+    } else if(total <= 1200){
+      estado.textContent = 'Un poco extenso, considera sintetizar.';
+      estado.classList.add('estado-medio');
+    } else {
+      estado.textContent = 'Demasiado extenso, sintetiza tus ideas.';
+      estado.classList.add('estado-malo');
+    }
+  }
+
+  /* ---------- PANEL DE NOTAS (PASO 2 -> PASO 4) ---------- */
+  function mostrarNotas(){
+    const panel = document.getElementById('panelNotas');
+    if(panel.style.display === 'block'){
+      panel.style.display = 'none';
+      return;
+    }
+    const preguntas = [
+      {id:'idea1', label:'Tema/contenido de mayor impacto'},
+      {id:'idea2', label:'Metodología o herramienta más útil'},
+      {id:'idea3', label:'Aplicación en tu vida diaria'},
+      {id:'idea4', label:'Cambio identificado en ti'},
+      {id:'idea5', label:'Frase resumen'}
+    ];
+    let contenido = '';
+    preguntas.forEach(p => {
+      const val = document.getElementById(p.id).value.trim();
+      if(val) contenido += '<p><strong>' + p.label + ':</strong> ' + escapeHtml(val) + '</p>';
+    });
+    panel.innerHTML = contenido || '<p><em>Aún no has escrito notas en el Paso 2. Puedes volver atrás para completarlas.</em></p>';
+    panel.style.display = 'block';
+  }
+
+  /* ---------- CHECKLIST ---------- */
+  function actualizarChecklist(){
+    const checks = document.querySelectorAll('.check-item');
+    let marcados = 0;
+    checks.forEach(c => { if(c.checked) marcados++; });
+    document.getElementById('contadorChecklist').textContent = marcados + ' de ' + checks.length + ' criterios autoevaluados como cumplidos.';
+  }
+
+  /* ---------- UTILIDAD: ESCAPAR HTML ---------- */
+  function escapeHtml(str){
+    return str
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  /* ---------- VALIDACIÓN ANTES DE DESCARGAR ---------- */
+  function validarEnsayo(){
+    const nombre = document.getElementById('nombreEstudiante').value.trim();
+    const intro = document.getElementById('textoIntro').value.trim();
+    const desarrollo = document.getElementById('textoDesarrollo').value.trim();
+    const conclusion = document.getElementById('textoConclusion').value.trim();
+    const errores = [];
+    if(!nombre) errores.push('• Debes escribir tu nombre completo (Paso 6).');
+    if(contarPalabras(intro) < 30) errores.push('• Tu introducción es muy breve (mínimo 30 palabras).');
+    if(contarPalabras(desarrollo) < 120) errores.push('• Tu desarrollo es muy breve (mínimo 120 palabras).');
+    if(contarPalabras(conclusion) < 30) errores.push('• Tu conclusión es muy breve (mínimo 30 palabras).');
+    return errores;
+  }
+
+  /* ---------- GENERAR HTML DEL DOCUMENTO FINAL ---------- */
+  function generarDocumentoHTML(){
+    const nombre = document.getElementById('nombreEstudiante').value.trim() || '(Nombre no especificado)';
+    const cedula = document.getElementById('cedulaEstudiante').value.trim();
+    const asignatura = document.getElementById('nombreAsignatura').value.trim() || '(Módulo no especificado)';
+    const paralelo = document.getElementById('paraleloEstudiante').value.trim();
+    const docente = document.getElementById('nombreDocente').value.trim();
+    const fechaInput = document.getElementById('fechaEntrega').value;
+    const fecha = fechaInput ? fechaInput.split('-').reverse().join('/') : new Date().toLocaleDateString('es-EC');
+    const intro = document.getElementById('textoIntro').value.trim();
+    const desarrollo = document.getElementById('textoDesarrollo').value.trim();
+    const conclusion = document.getElementById('textoConclusion').value.trim();
+
+    return `
+    <div style="font-family:'Source Sans 3', Arial, sans-serif; color:#1a1a1a; line-height:1.65; max-width:760px; margin:0 auto;">
+      <div style="text-align:center; border-bottom:3px solid #003366; padding-bottom:12px; margin-bottom:22px;">
+        <div style="font-size:13px; color:#003366; font-weight:bold;">UNIVERSIDAD DE GUAYAQUIL</div>
+        <div style="font-size:12px; color:#444;">Facultad de Ciencias Administrativas</div>
+        <div style="font-size:12px; color:#444; margin-bottom:8px;">Carrera de Contabilidad y Auditoría</div>
+        <div style="font-family:'Lora', serif; font-size:20px; color:#003366; font-weight:bold; margin-top:10px;">Proyecto Integrador Final del Módulo</div>
+      </div>
+      <table style="width:100%; font-size:13px; margin-bottom:22px; border-collapse:collapse;">
+        <tr>
+          <td style="padding:3px 0; width:50%;"><strong>Estudiante:</strong> ${escapeHtml(nombre)}</td>
+          <td style="padding:3px 0;"><strong>Fecha:</strong> ${escapeHtml(fecha)}</td>
+        </tr>
+        <tr>
+          <td style="padding:3px 0;"><strong>Módulo / Asignatura:</strong> ${escapeHtml(asignatura)}</td>
+          <td style="padding:3px 0;"><strong>Paralelo:</strong> ${escapeHtml(paralelo) || '—'}</td>
+        </tr>
+        <tr>
+          <td style="padding:3px 0;"><strong>Cédula / ID:</strong> ${escapeHtml(cedula) || '—'}</td>
+          <td style="padding:3px 0;"><strong>Docente:</strong> ${escapeHtml(docente) || '—'}</td>
+        </tr>
+      </table>
+
+      <h3 style="font-family:'Lora',serif; color:#003366; border-bottom:1px solid #cfe0ea; padding-bottom:4px;">Introducción</h3>
+      <p style="text-align:justify;">${escapeHtml(intro).replace(/\n/g,'<br>')}</p>
+
+      <h3 style="font-family:'Lora',serif; color:#003366; border-bottom:1px solid #cfe0ea; padding-bottom:4px;">Desarrollo</h3>
+      <p style="text-align:justify;">${escapeHtml(desarrollo).replace(/\n/g,'<br>')}</p>
+
+      <h3 style="font-family:'Lora',serif; color:#003366; border-bottom:1px solid #cfe0ea; padding-bottom:4px;">Conclusión</h3>
+      <p style="text-align:justify;">${escapeHtml(conclusion).replace(/\n/g,'<br>')}</p>
+
+      <div style="margin-top:34px; font-size:11px; color:#777; text-align:center; border-top:1px solid #ccc; padding-top:8px;">
+        Documento elaborado como evidencia del Proyecto Integrador Final del Módulo — Universidad de Guayaquil.
+      </div>
+    </div>`;
+  }
+
+  /* ---------- VISTA PREVIA ---------- */
+  function alternarVistaPrevia(){
+    const contenedor = document.getElementById('vistaPreviaContenedor');
+    if(contenedor.style.display === 'block'){
+      contenedor.style.display = 'none';
+      return;
+    }
+    document.getElementById('vistaPreviaContenido').innerHTML = generarDocumentoHTML();
+    contenedor.style.display = 'block';
+  }
+
+  /* ---------- DESCARGA WORD (.doc) ---------- */
+  function descargarWord(){
+    const errores = validarEnsayo();
+    if(errores.length > 0){
+      alert('Antes de descargar, corrige lo siguiente:\n\n' + errores.join('\n'));
+      return;
+    }
+    const contenido = generarDocumentoHTML();
+    const pre = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Proyecto Integrador</title></head><body>";
+    const post = "</body></html>";
+    const html = pre + contenido + post;
+    const blob = new Blob(['\ufeff', html], {type:'application/msword'});
+    const url = URL.createObjectURL(blob);
+    const nombreLimpio = (document.getElementById('nombreEstudiante').value.trim().replace(/\s+/g,'_') || 'estudiante');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Proyecto_Integrador_' + nombreLimpio + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    document.getElementById('mensajeDescarga').style.display = 'block';
+  }
+
+  /* ---------- GENERAR PDF (vía impresión del navegador) ---------- */
+  function generarPDF(){
+    const errores = validarEnsayo();
+    if(errores.length > 0){
+      alert('Antes de generar tu PDF, corrige lo siguiente:\n\n' + errores.join('\n'));
+      return;
+    }
+    document.getElementById('areaImprimible').innerHTML = generarDocumentoHTML();
+    document.getElementById('mensajeDescarga').style.display = 'block';
+    window.print();
+  }
+
+  /* ---------- INICIALIZACIÓN ---------- */
+  window.onload = function(){
+    const hoy = new Date();
+    const yyyy = hoy.getFullYear();
+    const mm = String(hoy.getMonth() + 1).padStart(2,'0');
+    const dd = String(hoy.getDate()).padStart(2,'0');
+    document.getElementById('fechaEntrega').value = yyyy + '-' + mm + '-' + dd;
+  };
+</script>
+
+</body>
+</html>
